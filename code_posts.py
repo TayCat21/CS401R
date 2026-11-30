@@ -364,9 +364,13 @@ def main():
     existing = load_coded_posts(args.recode)
 
     if len(existing):
+        # keep the earlier coding, but take every other column fresh from INFILE
+        # so refreshed likes / reposts / replies flow through
+        coding = existing[["post_id"] + [c for c in existing.columns if c not in raw.columns]]
+        old_raw = raw[raw["post_id"].isin(existing["post_id"])].merge(coding, on="post_id")
         new_raw = raw[~raw["post_id"].isin(existing["post_id"])]
         new_coded = add_coding(new_raw) if len(new_raw) else new_raw
-        df = pd.concat([existing, new_coded], ignore_index=True)
+        df = pd.concat([old_raw, new_coded], ignore_index=True)
         print(f"{len(existing):,} posts already coded, {len(new_raw):,} new posts coded now")
     else:
         df = add_coding(raw)

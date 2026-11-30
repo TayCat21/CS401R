@@ -7,6 +7,7 @@ name: Update coding summary
 
 on:
   push:
+    branches: [main]           # only update the summary for the main branch
     paths:
       - "bluesky_posts.xlsx"   # change if the file lives in a subfolder, e.g. "data/bluesky_posts.xlsx"
   workflow_dispatch:           # adds a manual "Run workflow" button in the Actions tab

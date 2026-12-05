@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NWS Office Network Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a federal technical report, calm and exact
+   IDEA an NWS service assessment: finding first, numbered sections, figures with plain captions
+   PICTURE the Facebook-followers heat map with the population map beside it for comparison
+   COLOUR white ground, near-black ink, NWS navy #0d366b leads, purple and orange only inside figures
+   TYPE Public Sans (the U.S. government typeface) for everything
+   LAYOUT title and key figures across the top, maps beneath; sections in one 1100px column, tables in scroll wrappers */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1419);--ink:light-dark(#111418,#e8ebef);--muted:light-dark(#4d535c,#a9b0ba);--rule:light-dark(#dfe2e6,#2a313a);--navy:light-dark(#0d366b,#8fbaf0);--band:light-dark(#0d366b,#0a2342);--soft:light-dark(#f2f5f9,#161d26)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+header{background:var(--band);color:#fff;padding:clamp(28px,5vw,56px) 0 32px}
+header h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;font-weight:800;text-wrap:balance}
+header p{max-width:70ch;margin:0;color:#d6e2f3;font-size:17px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:rgba(255,255,255,.18);margin-top:28px;border:1px solid rgba(255,255,255,.18)}
+.kpi{background:var(--band);padding:16px 18px}
+.kpi b{display:block;font-size:clamp(28px,4vw,36px);line-height:1.1;font-weight:800;white-space:nowrap}
+.kpi span{font-size:14px;color:#c9d8ee}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;gap:20px;overflow-x:auto;padding-block:12px;white-space:nowrap;font-size:14px}
+nav a{color:var(--navy);text-decoration:none;font-weight:600}
+nav a:hover{text-decoration:underline}
+section{padding:40px 0 8px;border-bottom:1px solid var(--rule)}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;letter-spacing:-.01em;margin:0 0 6px;text-wrap:balance}
+h2 small{display:block;font-size:15px;font-weight:600;color:var(--muted);letter-spacing:0;margin-bottom:4px}
+h3{font-size:18px;margin:28px 0 8px}
+p,li{max-width:75ch}
+figure{margin:20px 0 24px}
+figure .img{background:#fff;border:1px solid var(--rule);border-radius:4px;padding:8px}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px;max-width:80ch}
+.maps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:760px){.maps{grid-template-columns:minmax(0,1fr)}}
+.scroll{overflow-x:auto;margin:12px 0 20px}
+table{border-collapse:collapse;font-size:15px;width:100%;min-width:420px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:14px;border-bottom:2px solid var(--ink)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.hl td{background:var(--soft);font-weight:600}
+.note{background:var(--soft);border-left:3px solid var(--navy);padding:12px 16px;margin:16px 0;font-size:15px}
+.ext{display:inline-block;font-size:12px;font-weight:600;color:#7a3b00;background:#ffe2c2;border-radius:3px;padding:0 6px;vertical-align:2px;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.null li{margin-bottom:6px}
+footer{padding:28px 0 48px;color:var(--muted);font-size:14px}
+code{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:600px){table{font-size:13px;min-width:0}th,td{padding:6px 5px}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<h1>Neighbors follow neighbors: how NWS forecast offices connect on Facebook</h1>
+<p>Weather Forecast Offices mostly follow the offices whose forecast areas border their own. Sharing a forecast border predicts a follow better than state, region or distance. Facebook audiences grow with the population an office serves, but much more slowly than population, so rural offices reach a far larger share of their residents.</p>
+<div class="kpis">
+<div class="kpi"><b>1,008</b><span>follows sent by the 109 selective offices (2,187 in all)</span></div>
+<div class="kpi"><b>85% vs 4%</b><span>of office pairs follow when their forecast areas border vs when they don't</span></div>
+<div class="kpi"><b>71%</b><span>of selective follows stay in the office's NWS region (26% expected by chance)</span></div>
+<div class="kpi"><b>64</b><span>Facebook followers per 1,000 residents served, median office</span></div>
+</div>
+</div>
+</header>
+<nav><div class="wrap">
+<a href="#network">1 Network</a><a href="#maps">2 Followers and population</a><a href="#borders">3 Bordering areas</a><a href="#distance">4 Distance</a><a href="#mixing">5 Region mixing</a><a href="#null">6 What didn't pan out</a><a href="#data">7 Data and methods</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="network">
+<h2><small>Section 1</small>The selective network is a mesh of regional neighbors</h2>
+<p>Eleven offices follow 77 or more of the other 121 WFOs (GJT, ICT, LKN, LOT, BTV, TBW, MAF, PHI, MPX, KEY, CTP). Because they follow almost everyone, their 1,179 follows say nothing about preference. This section shows the other <b>109 "selective" offices</b> and the <b>1,008 follows</b> they send.</p>
+<figure><div class="img"><img src="figs/r0_network_selective.png" alt="Directed network graph of the 109 selective offices' follows, clustered by region"></div>
+<figcaption><b>Figure 1.</b> Directed follow network, selective offices only. Arrows point from the follower to the office it follows; edges are colored by the follower's region. Node size is the number of WFOs following the office, and black rings mark the 11 follow-everyone offices, which still appear because others follow them. Offices that follow each other are placed close together; geography is not used in the layout, yet the offices separate into Eastern (top), Southern (right), Central (left) and Western (bottom right) clusters. Source: project CSV only.</figcaption></figure>
+
+<div class="grid2">
+<div>
+<h3>Network at a glance</h3>
+<div class="scroll"><table>
+<thead><tr><th>Measure</th><th class="n">Value</th></tr></thead>
+<tbody>
+<tr><td>Offices sending selective follows</td><td class="n">109</td></tr>
+<tr><td>Follows sent</td><td class="n">1,008</td></tr>
+<tr><td>Follows per office, median (mean)</td><td class="n">7 (9.2)</td></tr>
+<tr><td>Density (share of possible follows that exist)</td><td class="n">0.076</td></tr>
+<tr><td>Follows returned (excluding ARX, BGM: lists hidden)</td><td class="n">520 of 985 = 52.8%</td></tr>
+<tr><td>Mutual pairs, both offices selective</td><td class="n">209</td></tr>
+<tr class="hl"><td>Follows to the same NWS region</td><td class="n">71.2% (26.2% expected)</td></tr>
+<tr class="hl"><td>Follows to the same or a neighboring state</td><td class="n">60.1% (11.6% expected)</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h3>Most followed by selective offices</h3>
+<div class="scroll"><table>
+<thead><tr><th>Office</th><th class="n">Selective followers</th><th class="n">From own region</th><th class="n">FB followers</th></tr></thead>
+<tbody>
+<tr><td>LOT Chicago</td><td class="n">19</td><td class="n">68%</td><td class="n">300,000</td></tr>
+<tr><td>FWD Fort Worth</td><td class="n">15</td><td class="n">73%</td><td class="n">303,000</td></tr>
+<tr><td>OUN Norman</td><td class="n">15</td><td class="n">40%</td><td class="n">335,000</td></tr>
+<tr><td>BYZ Billings</td><td class="n">14</td><td class="n">50%</td><td class="n">62,000</td></tr>
+<tr><td>EAX Kansas City</td><td class="n">14</td><td class="n">71%</td><td class="n">10,000*</td></tr>
+<tr><td>LZK Little Rock</td><td class="n">13</td><td class="n">62%</td><td class="n">192,000</td></tr>
+<tr><td>FFC Peachtree City</td><td class="n">13</td><td class="n">54%</td><td class="n">190,000</td></tr>
+<tr><td>PSR Phoenix</td><td class="n">13</td><td class="n">69%</td><td class="n">89,000</td></tr>
+</tbody></table></div>
+<p style="font-size:14px;color:var(--muted)">Range across all offices: 2 to 19 selective followers (median 8). OUN, which shares a building with the Storm Prediction Center, is the only top office drawing most of its followers from outside its region. *EAX's count is suspect; see Section 7.</p>
+</div>
+</div>
+
+<h3>Offices that follow the most WFOs, and those that bridge regions</h3>
+<p>Among selective offices, the most WFOs are followed by <b>MFR</b> Medford (51), <b>ABR</b> Aberdeen (46), <b>MEG</b> Memphis (34), <b>DMX</b> Des Moines (33), <b>HUN</b> Huntsville (32) and <b>PSR</b> Phoenix (27). These same offices are the network's bridges: they have the highest betweenness centrality, which measures how often an office lies on the shortest path between two others: MFR 0.153, ABR 0.117, DMX 0.075, MEG 0.055, PSR 0.048. Their long cross-country follows link the regional clusters.</p>
+
+<h3>The fewer offices an office follows, the more local its choices</h3>
+<div class="scroll"><table>
+<thead><tr><th>WFOs followed</th><th class="n">Offices</th><th class="n">Follows</th><th class="n">% same or neighboring state</th><th class="n">Expected</th><th class="n">% same region</th><th class="n">Expected</th></tr></thead>
+<tbody>
+<tr><td>0–5</td><td class="n">35</td><td class="n">115</td><td class="n">73.0</td><td class="n">9.0</td><td class="n">77.4</td><td class="n">22.0</td></tr>
+<tr><td>6–10</td><td class="n">50</td><td class="n">385</td><td class="n">76.1</td><td class="n">11.4</td><td class="n">76.9</td><td class="n">27.3</td></tr>
+<tr><td>11–20</td><td class="n">14</td><td class="n">198</td><td class="n">63.1</td><td class="n">13.2</td><td class="n">62.6</td><td class="n">27.0</td></tr>
+<tr><td>21–69</td><td class="n">10</td><td class="n">310</td><td class="n">33.5</td><td class="n">11.9</td><td class="n">67.4</td><td class="n">25.9</td></tr>
+<tr><td>70+ (follow-everyone)</td><td class="n">11</td><td class="n">1,179</td><td class="n">10.6</td><td class="n">9.8</td><td class="n">26.3</td><td class="n">25.8</td></tr>
+</tbody></table></div>
+<figure><div class="img"><img src="figs/r9_homophily_vs_outdegree.png" alt="Scatter of share of same-region follows against number of WFOs followed"></div>
+<figcaption><b>Figure 2.</b> Each dot is one office. Offices that follow 1–10 WFOs sit far above the random-follow expectation (gray dashes), and many follow only their own region. The 11 follow-everyone offices (bottom right) sit exactly at the random baseline. Source: project CSV.</figcaption></figure>
+<p>Follows between neighbors are also returned far more often: 75% of same-state follows and 64% of neighboring-state follows are mutual, against 13% of follows that cross regions (all offices).</p>
+</section>
+
+<section id="maps">
+<h2><small>Section 2</small>Facebook audiences follow population, but only partly</h2>
+<p>The two maps below use the same forecast-area outlines, so they can be compared directly. The left map shows each office's Facebook followers; the right map shows how many people live in its forecast area. Where the left map is darker than the right, the office reaches more people than its population would suggest; where it is lighter, it reaches fewer.</p>
+<div class="maps">
+<figure><div class="img"><img src="figs/r1_heatmap_facebook_followers.png" alt="Heat map of Facebook followers by forecast area"></div>
+<figcaption><b>Figure 3a.</b> Facebook followers per office, shaded across its forecast area. Followers: project CSV. Outlines: NWS forecast-area shapefile <span class="ext">external</span>.</figcaption></figure>
+<figure><div class="img"><img src="figs/r2_heatmap_population_served.png" alt="Heat map of Census population served by forecast area"></div>
+<figcaption><b>Figure 3b.</b> Residents in each forecast area, July 1, 2025. Census Vintage 2025 county estimates assigned to offices with the NWS county file <span class="ext">external</span>. Guam has no Census estimate (hatched).</figcaption></figure>
+</div>
+<figure><div class="img"><img src="figs/r3_heatmap_followers_per_1000.png" alt="Diverging heat map of followers per 1,000 residents"></div>
+<figcaption><b>Figure 4.</b> The two maps combined: followers per 1,000 residents served. Blue offices are above the median office (64 per 1,000) and orange offices are below. The sparsely populated Plains, northern Rockies and Alaska are deep blue; the big coastal metros (Los Angeles, San Francisco Bay, New York, Washington–Baltimore, Miami, Detroit) are deep orange. Followers: project CSV. Population: Census <span class="ext">external</span>.</figcaption></figure>
+
+<div class="grid2">
+<div>
+<h3>How strongly audience tracks population</h3>
+<p>These are Spearman rank correlations between residents served and audience size, across offices. Permutation p-values are all 0.0002.</p>
+<div class="scroll"><table>
+<thead><tr><th>Audience</th><th class="n">ρ with population</th><th class="n">Offices</th></tr></thead>
+<tbody>
+<tr><td>Facebook followers</td><td class="n">0.61</td><td class="n">121</td></tr>
+<tr><td>X followers</td><td class="n">0.70</td><td class="n">120</td></tr>
+<tr><td>Bluesky bot followers</td><td class="n">0.78</td><td class="n">121</td></tr>
+</tbody></table></div>
+<p>Fitted on a log scale, Facebook followers grow roughly as population<sup>0.25</sup>: ten times the residents brings only about 1.8 times the followers. That is why per-resident reach is highest in rural areas. Offices that reach many residents on Facebook also tend to on X (ρ = 0.71 between the two per-resident rates).</p>
+<p style="font-size:14px;color:var(--muted)">Total population served: 338.6 million. The median office serves 1.70 million residents, ranging from 52,360 (GGW, Glasgow MT) to 19.5 million (OKX, New York).</p>
+</div>
+<figure><div class="img"><img src="figs/r8_population_scatter.png" alt="Scatter of Facebook followers against population served, log scales"></div>
+<figcaption><b>Figure 5.</b> Facebook followers against residents served, both on log scales, with the fitted trend dashed. GJT and EAX sit far from every other office. Population <span class="ext">external</span>.</figcaption></figure>
+</div>
+
+<h3>Offices furthest from what their population predicts</h3>
+<p>The last column compares each office to the trend in Figure 5 (1.00× = exactly as predicted).</p>
+<div class="scroll"><table>
+<thead><tr><th></th><th>Office</th><th class="n">Residents served</th><th class="n">FB followers</th><th class="n">Per 1,000 residents</th><th class="n">vs predicted</th></tr></thead>
+<tbody>
+<tr><td>High</td><td>GJT Grand Junction*</td><td class="n">600,511</td><td class="n">1,200,000</td><td class="n">1,998</td><td class="n">15.1×</td></tr>
+<tr><td></td><td>KEY Key West</td><td class="n">80,328</td><td class="n">98,000</td><td class="n">1,220</td><td class="n">2.1×</td></tr>
+<tr><td></td><td>GGW Glasgow</td><td class="n">52,360</td><td class="n">35,000</td><td class="n">668</td><td class="n">0.8×</td></tr>
+<tr><td></td><td>GLD Goodland</td><td class="n">74,291</td><td class="n">38,000</td><td class="n">512</td><td class="n">0.8×</td></tr>
+<tr><td>Low</td><td>EAX Kansas City*</td><td class="n">2,770,162</td><td class="n">10,000</td><td class="n">3.6</td><td class="n">0.09×</td></tr>
+<tr><td></td><td>LOX Los Angeles</td><td class="n">11,250,217</td><td class="n">65,000</td><td class="n">5.8</td><td class="n">0.39×</td></tr>
+<tr><td></td><td>OKX New York</td><td class="n">19,468,100</td><td class="n">128,000</td><td class="n">6.6</td><td class="n">0.67×</td></tr>
+<tr><td></td><td>MTR San Francisco Bay</td><td class="n">7,926,488</td><td class="n">94,000</td><td class="n">11.9</td><td class="n">0.62×</td></tr>
+</tbody></table></div>
+<div class="note"><b>*GJT and EAX look like data-entry errors.</b> GJT would have two followers for every resident it serves; EAX would reach one resident in 280 despite being one of the most-followed offices among its peers. Both values should be re-checked in the source sheet. KEY is a real outlier: the Florida Keys draw tourists and boaters who live elsewhere.</div>
+</section>
+
+<section id="borders">
+<h2><small>Section 3</small>Bordering forecast areas are the strongest predictor of a follow</h2>
+<p>Every WFO is responsible for a forecast area (County Warning Area). Two offices "border" when their forecast areas touch on the NWS boundary map <span class="ext">external</span>. There are 295 bordering pairs; the median office borders 5 others (range 0–8), and the island offices GUM, HFO and SJU border none. All results below use the 109 selective offices (13,189 possible pairs, 1,008 follows).</p>
+<div class="grid2">
+<div>
+<div class="scroll"><table>
+<thead><tr><th>Pair type</th><th class="n">Pairs</th><th class="n">Follows</th><th class="n">% follow</th></tr></thead>
+<tbody>
+<tr class="hl"><td>Forecast areas border</td><td class="n">525</td><td class="n">445</td><td class="n">84.8%</td></tr>
+<tr><td>Do not border</td><td class="n">12,664</td><td class="n">563</td><td class="n">4.4%</td></tr>
+</tbody></table></div>
+<p>Bordering pairs are only <b>4.0%</b> of possible pairs but carry <b>44.1%</b> of all selective follows. Of the 106 selective offices that have a bordering office, the median follows <b>100%</b> of its bordering offices; 72 follow every one and only 4 follow none.</p>
+</div>
+<figure style="margin-top:12px"><div class="img"><img src="figs/r4_bordering_areas.png" alt="Bar chart of follow rates by state relationship and forecast-area border"></div>
+<figcaption><b>Figure 6.</b> Follow rate by state relationship, split by whether the forecast areas border. Within every state group, bordering offices follow each other far more. Two offices in neighboring states follow 86% of the time if their areas touch, but only 17% if they don't.</figcaption></figure>
+</div>
+
+<h3>Which geographic measure explains following best?</h3>
+<p>Each row is a logistic regression of whether office A follows office B. Higher McFadden R² and lower AIC mean a better fit.</p>
+<div class="grid2">
+<div class="scroll"><table>
+<thead><tr><th>Model</th><th class="n">McFadden R²</th><th class="n">AIC</th></tr></thead>
+<tbody>
+<tr><td>Same NWS region</td><td class="n">0.161</td><td class="n">5,978</td></tr>
+<tr><td>Same or neighboring state</td><td class="n">0.249</td><td class="n">5,355</td></tr>
+<tr><td>Distance (log miles) <span class="ext">external</span></td><td class="n">0.271</td><td class="n">5,195</td></tr>
+<tr class="hl"><td>Forecast areas border <span class="ext">external</span></td><td class="n">0.290</td><td class="n">5,058</td></tr>
+<tr><td>All of the above</td><td class="n">0.367</td><td class="n">4,517</td></tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead><tr><th>Combined model</th><th class="n">Odds ratio</th><th class="n">95% CI</th></tr></thead>
+<tbody>
+<tr class="hl"><td>Forecast areas border</td><td class="n">19.0</td><td class="n">10.1–35.8</td></tr>
+<tr><td>Same state</td><td class="n">4.1</td><td class="n">1.9–9.0</td></tr>
+<tr><td>Same NWS region</td><td class="n">3.1</td><td class="n">2.0–4.8</td></tr>
+<tr><td>Neighboring state</td><td class="n">2.6</td><td class="n">1.8–3.8</td></tr>
+<tr><td>Distance (per log mile)</td><td class="n">0.71</td><td class="n">0.42–1.19</td></tr>
+</tbody></table></div>
+</div>
+<p>With everything else held constant, a shared forecast border multiplies the odds of a follow by about 19. Same state and same region still add smaller effects, which suggests institutional ties on top of shared weather. Confidence intervals are cluster-robust by sending office.</p>
+<figure><div class="img"><img src="figs/r7_map_mutual_ties.png" alt="Map of mutual follows between selective offices, colored by whether forecast areas border"></div>
+<figcaption><b>Figure 7.</b> Every pair of selective offices that follow each other, drawn between forecast-area centers. Blue lines join offices whose forecast areas border; orange lines join offices whose areas don't touch. The network is mostly a mesh of neighbors; the non-neighbor links cluster in the Southwest, around Phoenix and in California. Outlines and points <span class="ext">external</span>.</figcaption></figure>
+</section>
+
+<section id="distance">
+<h2><small>Section 4</small>The chance of a follow falls off sharply within about 450 miles</h2>
+<p>Distance is measured in miles between the center points of the two offices' forecast areas, from the NWS boundary file <span class="ext">external</span>. These are not the office buildings: for example, HFO's point is on Maui.</p>
+<figure><div class="img"><img src="figs/r5_distance_decay.png" alt="Line chart of follow probability by distance band"></div>
+<figcaption><b>Figure 8.</b> Share of office pairs where A follows B, by distance. For selective offices (blue), it falls from 92% under 150 miles to about 2% beyond 900 miles. Follow-everyone offices (gray) stay near 90–100% at any distance out to 1,800 miles.</figcaption></figure>
+<div class="grid2">
+<div class="scroll"><table>
+<thead><tr><th>Miles apart</th><th class="n">Pairs</th><th class="n">Follows</th><th class="n">% follow</th></tr></thead>
+<tbody>
+<tr><td>0–150</td><td class="n">128</td><td class="n">118</td><td class="n">92.2</td></tr>
+<tr><td>150–300</td><td class="n">704</td><td class="n">383</td><td class="n">54.4</td></tr>
+<tr><td>300–450</td><td class="n">965</td><td class="n">160</td><td class="n">16.6</td></tr>
+<tr><td>450–600</td><td class="n">1,171</td><td class="n">71</td><td class="n">6.1</td></tr>
+<tr><td>600–900</td><td class="n">2,503</td><td class="n">104</td><td class="n">4.2</td></tr>
+<tr><td>900–1,200</td><td class="n">2,243</td><td class="n">42</td><td class="n">1.9</td></tr>
+<tr><td>1,200–1,800</td><td class="n">2,832</td><td class="n">51</td><td class="n">1.8</td></tr>
+<tr><td>1,800+</td><td class="n">2,459</td><td class="n">70</td><td class="n">2.8</td></tr>
+</tbody></table></div>
+<div>
+<h3 style="margin-top:12px">How concentrated follows are</h3>
+<ul>
+<li>The median selective follow spans <b>302 miles</b>, against 1,046 miles for all possible pairs.</li>
+<li><b>49.7%</b> of selective follows are within 300 miles, although only 6.3% of pairs are.</li>
+<li><b>72.6%</b> are within 600 miles, against 22.5% of pairs.</li>
+<li>Distance and borders overlap: once borders are in the model, distance alone is no longer significant (odds ratio 0.71, CI 0.42–1.19). Among pairs whose areas don't border, though, the follow rate still drops from 21.6% at 150–300 miles to under 3% beyond 900 miles.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="mixing">
+<h2><small>Section 5</small>Every main region sends more follows to itself than anywhere else</h2>
+<div class="grid2">
+<figure style="margin-top:8px"><div class="img"><img src="figs/r6_region_mixing.png" alt="Region-to-region mixing matrix heat map"></div>
+<figcaption><b>Figure 9.</b> Region mixing matrix, all 2,187 follows. Each row is the following office's region and each column is the region of the office it follows. Cells show the share of the row's follows, with the count in brackets. Source: project CSV; regions match the official NWS region field for all 122 offices.</figcaption></figure>
+<div>
+<p>The diagonal is the largest cell in every main region: Western <b>52%</b>, Central <b>48%</b>, Southern <b>47%</b>, Eastern <b>40%</b>. If offices followed at random, the diagonal would be 18–31%.</p>
+<p>Eastern offices look outward the most, sending 24% of their follows to Central and 23% to Southern offices. Alaska (10 follows) and Pacific (6 follows) are too small to read much into.</p>
+<p>The E–I index runs from −1 (all follows within the region) to +1 (all outside it). It is near zero for every region (Western −0.05, Central +0.03, Southern +0.05, Eastern +0.21), but only because the 11 follow-everyone offices add hundreds of cross-region follows. For selective offices alone, the overall index is <b>−0.42</b>.</p>
+<p>A permutation test that shuffles region labels 5,000 times never produces more than 624 same-region follows. The observed count is 1,028 (p &lt; 0.0002).</p>
+</div>
+</div>
+</section>
+
+<section id="null">
+<h2><small>Section 6</small>What didn't pan out</h2>
+<p>These questions were tested and showed no meaningful relationship, or only a weak one.</p>
+<ul class="null">
+<li><b>Shared hazards.</b> Offices with similar alert-hazard mixes (from the GitHub Bluesky data, Oct 1 – Nov 9) do follow each other more, but only because neighbors share weather. With geography controlled, hazard similarity is not significant (odds ratio 1.44, CI 0.82–2.51), and model fit barely changes.</li>
+<li><b>Hazard load vs posting.</b> Offices that issued more alerts did not post more on Facebook (ρ = −0.04, p = 0.62), and the same held within every region.</li>
+<li><b>Hazard load vs audience.</b> Alert counts are unrelated to Facebook followers (ρ = −0.12) and Bluesky bot followers (ρ = 0.13). Of 16 correlations tested, only severe-storm, flood and tropical alerts vs X followers stood out (ρ = 0.25, p = 0.004), which is borderline after correcting for multiple tests.</li>
+<li><b>Instagram adoption.</b> The 13 Instagram offices are not clustered by region (p = 0.09) or by state (p = 0.83). Adopters' peers are no more likely to use Instagram, whether peers are offices they follow, mutual follows or bordering offices (p = 0.56–0.76).</li>
+<li><b>YouTube peer effect.</b> YouTube users do follow other YouTube users more, but this disappears once region is controlled for (within-region p = 0.36–0.56). It reflects the Eastern Region's low adoption (11 of 23 offices), not offices copying peers. YouTube adoption by region itself <i>is</i> significant (p = 0.0001).</li>
+<li><b>Size-based homophily.</b> Large-audience offices don't preferentially follow other large-audience offices (r = 0.04).</li>
+<li><b>Network position vs activity.</b> How many peers follow an office is unrelated to how much it posts (ρ = 0.07). How many offices it follows is unrelated to its audience (ρ = 0.09), and following and being followed are nearly independent (ρ = 0.11).</li>
+<li><b>Posting vs Bluesky bot activity.</b> Official Facebook posts barely track bot post volume (ρ = 0.16).</li>
+</ul>
+</section>
+
+<section id="data" style="border-bottom:0">
+<h2><small>Section 7</small>Data and methods</h2>
+<h3>Project data</h3>
+<ul>
+<li><b><code>Track B_ Data Collection - Sheet1.csv</code></b>: 122 WFOs with Facebook follow lists, followers on each platform, and Facebook posts for Sept 14 – Oct 14, 2026. Following lists for ARX and BGM are hidden.</li>
+<li><b>GitHub repo TayCat21/CS401R</b> (<code>bluesky_posts_coded.xlsx</code>): coded posts from the unofficial Bluesky bot accounts, used only for the hazard tests in Section 6.</li>
+</ul>
+<h3>External data <span class="ext">external</span></h3>
+<p>All external files were downloaded on 2026-12-05 and are stored unchanged in <code>external_data/</code>, with full URLs in <code>external_data/SOURCES.md</code>.</p>
+<div class="scroll"><table>
+<thead><tr><th>Source</th><th>Used for</th></tr></thead>
+<tbody>
+<tr><td>NWS County Warning Area shapefile <code>w_16ap26</code></td><td>Forecast-area outlines, borders, and center points for distances</td></tr>
+<tr><td>NWS Counties shapefile <code>c_16ap26</code></td><td>Which counties each office serves</td></tr>
+<tr><td>Census Vintage 2025 county estimates (<code>co-est2025-alldata.csv</code>), plus the Puerto Rico municipio file</td><td>Residents served (July 1, 2025)</td></tr>
+<tr><td>Census 2020 tract population centers (<code>CenPop2020_Mean_TR.txt</code>)</td><td>Splitting the 72 counties that are divided between offices, and allocating Connecticut</td></tr>
+</tbody></table></div>
+<h3>Notes</h3>
+<ul>
+<li><b>Selective vs follow-everyone.</b> An office counts as follow-everyone if it follows 70 or more WFOs; the 11 such offices actually follow 77–119.</li>
+<li><b>Significance.</b> Tests are permutation tests (5,000–10,000 shuffles) or logistic regressions with standard errors clustered by sending office.</li>
+<li><b>Values to verify.</b> GJT (1.2M Facebook followers) and EAX (10,000) look like data-entry errors.</li>
+<li><b>Reproducing.</b> Run <code>analysis.py</code>, <code>homophily_analysis.py</code>, <code>extended_analysis.py</code>, <code>final_visuals.py</code> and <code>report_figures.py</code> in that order. Every number in this report is printed to the scripts' <code>numbers.txt</code> files.</li>
+</ul>
+</section>
+</main>
+<footer><div class="wrap">CS 401R preliminary analysis of National Weather Service Weather Forecast Office social media accounts, 2026.</div></footer>
+</body>
+</html>

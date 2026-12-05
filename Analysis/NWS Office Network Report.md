@@ -1,5 +1,5 @@
 # Neighbors follow neighbors: how NWS forecast offices connect on Facebook
-Best Format to view this file: https://claude.ai/artifact/Nn61nhq4sLuHEV42gmmjUa
+## Best Format to view this file: https://claude.ai/artifact/Nn61nhq4sLuHEV42gmmjUa
 
 Weather Forecast Offices mostly follow the offices whose forecast areas border their own. Sharing a forecast border predicts a follow better than state, region or distance. Facebook audiences grow with the population an office serves, but much more slowly than population, so rural offices reach a far larger share of their residents.
 

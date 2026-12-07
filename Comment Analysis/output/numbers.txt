@@ -1,0 +1,98 @@
+== Comment volume ==
+Posts collected: 71,543
+Replies (counted by Bluesky): 49
+Replies (readable text): 33
+Quote posts (counted by Bluesky): 175
+Quote posts (readable): 175
+Posts with at least one reply or quote: 197
+Comments per 1,000 posts: 3.13
+Distinct commenters: 162
+Comments coded automated/spam/off-topic: 24
+Comments from people (all other codes): 184
+Distinct commenters excluding automated: 158
+Share of posts with any comment: 0.28%
+Likes/reposts for comparison: 5,163 likes, 1,438 reposts
+Most frequent commenters: boston-4castbot.bsky.social (11), advantage87.bsky.social (10), nowcowan.bsky.social (5), mercuryal.bsky.social (4), tessa406mt.bsky.social (4)
+
+== Comment categories ==
+                                            Replies  Quote posts  Total  % of all  % of people's comments
+Category                                                                                                 
+Reaction to the weather                           3           36     39      18.8                    21.2
+Humor / cultural reference                        3           28     31      14.9                    16.8
+Relaying the alert or safety advice               2           27     29      13.9                    15.8
+Unusual weather / records                         0           26     26      12.5                    14.1
+Local observation                                 5            9     14       6.7                     7.6
+About the product, account or NWS                 1            6      7       3.4                     3.8
+Question                                          1            1      2       1.0                     1.1
+Political                                         1            3      4       1.9                     2.2
+Minimal (emoji, one word, link or no text)        5           27     32      15.4                    17.4
+Automated, spam or off-topic                     12           12     24      11.5                     NaN
+
+== Comments by message type (counts from Bluesky, all comments) ==
+                                   posts  posts_with_comment  replies  quotes  likes  comments  comments_per_1000_posts  likes_per_1000_posts
+message_type                                                                                                                                 
+Warning / watch / advisory         15157                 102       20     109   1610       129                      8.5                 106.2
+Statement / short-term forecast     3167                  13        3      10    267        13                      4.1                  84.3
+Alert update or cancellation        4692                  19        2      17    343        19                      4.0                  73.1
+Storm report / public information   2332                   8        2       6    152         8                      3.4                  65.2
+Climate / records summary          16901                  35       10      25   1251        35                      2.1                  74.0
+Outlook / situational awareness     5191                  10        4       6    283        10                      1.9                  54.5
+Forecast discussion                24070                  10        8       2   1257        10                      0.4                  52.2
+Other / uncoded                       33                   0        0       0      0         0                      0.0                   0.0
+
+== Comments by hazard ==
+                         posts  posts_with_comment  replies  quotes  likes  comments  comments_per_1000_posts  likes_per_1000_posts
+hazard_type                                                                                                                        
+Heat                       247                   6        0       7     13         7                     28.3                  52.6
+Tornado                    452                   8        0       9     62         9                     19.9                 137.2
+Cold / frost / freeze     1436                  22        1      23    165        24                     16.7                 114.9
+Air quality                 97                   1        0       1     19         1                     10.3                 195.9
+Marine                    6111                  24       11      33    662        44                      7.2                 108.3
+Fog / visibility / dust   1754                  10        4       6    249        10                      5.7                 142.0
+Winter                     555                   3        0       3     42         3                      5.4                  75.7
+Severe thunderstorm       3334                  16        1      16    193        17                      5.1                  57.9
+Flood / heavy rain        8358                  36        9      29    665        38                      4.5                  79.6
+Tropical                   451                   2        0       2     25         2                      4.4                  55.4
+Wind                      1167                   5        0       5    154         5                      4.3                 132.0
+Coastal / surf            1100                   4        1       3     97         4                      3.6                  88.2
+Fire weather              1349                   4        0       4     40         4                      3.0                  29.7
+(none)                   45132                  56       22      34   2777        56                      1.2                  61.5
+
+== Comment categories by message type of the post (readable comments) ==
+                                   Reaction to the weather  Humor / cultural reference  Relaying the alert or safety advice  Unusual weather / records  Local observation  About the product, account or NWS  Question  Political  Minimal (emoji, one word, link or no text)  Automated, spam or off-topic
+message_type                                                                                                                                                                                                                                                                                               
+Alert update or cancellation                             3                           0                                    2                          3                  1                                  1         0          0                                           3                             5
+Climate / records summary                                6                           0                                    0                         11                  3                                  2         0          0                                           6                             4
+Forecast discussion                                      0                           2                                    0                          0                  0                                  0         0          0                                           1                             4
+Outlook / situational awareness                          4                           0                                    2                          1                  0                                  0         0          1                                           0                             1
+Statement / short-term forecast                          1                           1                                    3                          1                  0                                  1         0          0                                           4                             1
+Storm report / public information                        0                           1                                    2                          0                  2                                  0         0          0                                           1                             1
+Warning / watch / advisory                              25                          27                                   20                         10                  8                                  3         2          3                                          17                             8
+
+== Concentration ==
+       account                 post_time               message_type  replies  quotes  likes  reposts
+DTW.nws-bot.us 2026-11-08 14:45:11+00:00 Warning / watch / advisory        1      18      5        3
+LAX.nws-bot.us 2026-09-30 17:00:14+00:00 Warning / watch / advisory        0       2      1        0
+TOP.nws-bot.us 2026-09-30 14:45:07+00:00 Warning / watch / advisory        1       1      1        0
+FWD.nws-bot.us 2026-10-01 13:45:09+00:00 Warning / watch / advisory        1       1      0        0
+PDX.nws-bot.us 2026-10-10 17:15:11+00:00 Warning / watch / advisory        0       2      0        0
+DLH.nws-bot.us 2026-10-13 02:15:04+00:00 Warning / watch / advisory        0       2      3        3
+MPX.nws-bot.us 2026-10-15 18:45:22+00:00 Warning / watch / advisory        0       2      1        0
+FGZ.nws-bot.us 2026-10-21 12:45:12+00:00 Warning / watch / advisory        0       2      0        1
+SAN.nws-bot.us 2026-11-01 20:45:02+00:00 Warning / watch / advisory        1       1      0        0
+BOS.nws-bot.us 2026-11-07 01:15:06+00:00 Warning / watch / advisory        0       2      0        0
+Most-commented post: DTW.nws-bot.us Warning / watch / advisory on 2026-11-08, 19 comments = 8.5% of all comments
+Top 10 posts hold 16.5% of all comments
+Warning / watch / advisory comments per 1,000 posts without that post: 7.3
+Accounts with any comment: 75 of 122
+Top accounts by comments: DTW.nws-bot.us (21), BOS.nws-bot.us (14), SEA.nws-bot.us (13), LAX.nws-bot.us (10), MKE.nws-bot.us (8)
+
+== Timing and reach (readable comments from people) ==
+Hours from post to comment: median 0.2, within 1 h 77%, within 24 h 98%
+Likes on comments: total 723, median 1, max 295
+                   author source                   category  likes                                                                      text
+       professorbutts.com  quote Humor / cultural reference    295                                           gales? in november? this early?
+      hooverstreetrag.org  quote Humor / cultural reference     41                                                                  AHEM!!!!
+     gobigred.bsky.social  quote Humor / cultural reference     27 (•_•) CHILI <) )╯ / \ ( •_•) AND \( (> / \ (•_•) CINNAMON ROLLS <) )╯ / \
+terrybuckalew.bsky.social  quote    Reaction to the weather     25                                                          Sweater weather!
+      birderk.bsky.social  quote  Unusual weather / records     23                                      From 85° to 🥶 I love October weather

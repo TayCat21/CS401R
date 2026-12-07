@@ -1,0 +1,15 @@
+hazard_type,posts,posts_with_comment,replies,quotes,likes,comments,comments_per_1000_posts,likes_per_1000_posts
+Heat,247,6,0,7,13,7,28.3,52.6
+Tornado,452,8,0,9,62,9,19.9,137.2
+Cold / frost / freeze,1436,22,1,23,165,24,16.7,114.9
+Air quality,97,1,0,1,19,1,10.3,195.9
+Marine,6111,24,11,33,662,44,7.2,108.3
+Fog / visibility / dust,1754,10,4,6,249,10,5.7,142.0
+Winter,555,3,0,3,42,3,5.4,75.7
+Severe thunderstorm,3334,16,1,16,193,17,5.1,57.9
+Flood / heavy rain,8358,36,9,29,665,38,4.5,79.6
+Tropical,451,2,0,2,25,2,4.4,55.4
+Wind,1167,5,0,5,154,5,4.3,132.0
+Coastal / surf,1100,4,1,3,97,4,3.6,88.2
+Fire weather,1349,4,0,4,40,4,3.0,29.7
+(none),45132,56,22,34,2777,56,1.2,61.5

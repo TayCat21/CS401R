@@ -261,7 +261,8 @@ def make_charts(df):
     fig, ax = plt.subplots(figsize=(9, 4))
     daily.plot(kind="bar", stacked=True, ax=ax, width=0.9,
                color=[GROUP_COLORS[c] for c in daily.columns])
-    ax.set_title("Posts per day by message group (complete collection days only)")
+    ax.set_title(f"Posts per day by message group, {daily.index.min():%b %d} – "
+                 f"{daily.index.max():%b %d} (complete days)")
     ax.set_xlabel("")
     ax.set_ylabel("Posts")
     step = max(1, len(daily) // 12)
@@ -322,8 +323,9 @@ def write_readme_summary(df):
         "",
         "### Posting over time",
         "",
-        "Only days fully covered by the daily collection are shown. The first run pulled "
-        "each account's latest posts only, so earlier days are incomplete.",
+        f"Only days fully covered by the daily collection are shown. Posts go back to "
+        f"{first:%b %d}, but the first collection run reached only each account's latest "
+        f"50 posts, so days before it are incomplete.",
         "",
         f"![Posts per day](charts/{chart_file('daily_posts.png')})",
         "",

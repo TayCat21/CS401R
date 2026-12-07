@@ -1,0 +1,8 @@
+message_type,Reaction to the weather,Humor / cultural reference,Relaying the alert or safety advice,Unusual weather / records,Local observation,"About the product, account or NWS",Question,Political,"Minimal (emoji, one word, link or no text)","Automated, spam or off-topic"
+Alert update or cancellation,3,0,2,3,1,1,0,0,3,5
+Climate / records summary,6,0,0,11,3,2,0,0,6,4
+Forecast discussion,0,2,0,0,0,0,0,0,1,4
+Outlook / situational awareness,4,0,2,1,0,0,0,1,0,1
+Statement / short-term forecast,1,1,3,1,0,1,0,0,4,1
+Storm report / public information,0,1,2,0,2,0,0,0,1,1
+Warning / watch / advisory,25,27,20,10,8,3,2,3,17,8

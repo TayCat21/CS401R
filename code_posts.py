@@ -288,6 +288,7 @@ def make_charts(df):
     fig, ax = plt.subplots(figsize=(8, 6))
     mix.plot(kind="barh", stacked=True, ax=ax, width=0.8,
              color=[GROUP_COLORS[c] for c in mix.columns])
+    ax.set_xlim(0, mix.sum(axis=1).max() * 1.05)  # room past the longest bar
     ax.set_title("Message mix, 20 most active stations")
     ax.set_xlabel("Posts")
     ax.set_ylabel("")
